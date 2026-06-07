@@ -16,12 +16,11 @@ namespace lab10opam
             InitializeComponent();
             this.BackColor = Color.LightSteelBlue;
         }
-
-        // КНОПКА 1: Додати елемент (черга: кнопка → поле → кнопка → поле...)
+ 
         private void button1_Click(object sender, EventArgs e)
         {
             elementCounter++;
-            // Розрахунок позиції: 3 в ряд, відступ 10px
+           
             int itemsPerRow = 3;
             int itemWidth = 130;
             int itemHeight = 45;
@@ -33,7 +32,7 @@ namespace lab10opam
             int x = 15 + col * (itemWidth + 10);
             int y = startY + row * (itemHeight + 15);
 
-            if (elementCounter % 2 == 1) // НЕПАРНИЙ — КНОПКА
+            if (elementCounter % 2 == 1)
             {
                 Button btn = new Button();
                 btn.Name = "DynamicButton" + elementCounter;
@@ -41,7 +40,7 @@ namespace lab10opam
                 btn.Location = new Point(x, y);
                 btn.Size = new Size(itemWidth, itemHeight);
 
-                // Деталізація кнопки
+               
                 btn.BackColor = Color.LightGreen;
                 btn.ForeColor = Color.DarkGreen;
                 btn.Font = new Font("Arial", 10, FontStyle.Bold);
@@ -53,7 +52,7 @@ namespace lab10opam
                 this.Controls.Add(btn);
                 buttonCount++;
             }
-            else // ПАРНИЙ — ПОЛЕ ВВЕДЕННЯ
+            else 
             {
                 TextBox tb = new TextBox();
                 tb.Name = "DynamicTextBox" + elementCounter;
@@ -61,10 +60,10 @@ namespace lab10opam
                 tb.Location = new Point(x, y);
                 tb.Size = new Size(itemWidth, itemHeight); // Початкова висота 45
 
-                // !!! ВАЖЛИВО: Multiline = true для можливості зміни висоти
+                
                 tb.Multiline = true;
 
-                // Деталізація поля
+                
                 tb.BackColor = Color.LightYellow;
                 tb.ForeColor = Color.DarkBlue;
                 tb.Font = new Font("Consolas", 10, FontStyle.Regular);
@@ -79,12 +78,12 @@ namespace lab10opam
             UpdateTitle();
         }
 
-        // КНОПКА 2: Збільшити ВСІ поля введення по вертикалі в 2 рази
+        
         private void button2_Click(object sender, EventArgs e)
         {
-            // Знаходимо ВСІ TextBox на формі (крім статичних, якщо такі є)
+            
             var allTextBoxes = this.Controls.OfType<TextBox>()
-                .Where(tb => tb.Name.StartsWith("Dynamic")) // Тільки динамічно створені
+                .Where(tb => tb.Name.StartsWith("Dynamic")) 
                 .ToList();
 
             int count = allTextBoxes.Count;
@@ -100,7 +99,7 @@ namespace lab10opam
                 return;
             }
 
-            // Збільшуємо КОЖНЕ поле введення
+            
             foreach (TextBox tb in allTextBoxes)
             {
                 int oldHeight = tb.Height;
@@ -108,7 +107,7 @@ namespace lab10opam
 
                 tb.Size = new Size(tb.Width, newHeight);
 
-                // Візуальна індикація зміни
+                
                 tb.BackColor = Color.LightCoral;
                 tb.ForeColor = Color.DarkRed;
                 tb.Font = new Font(tb.Font, FontStyle.Bold);
